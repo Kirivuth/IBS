@@ -17,6 +17,7 @@ import { RptincomeComponent } from './components/report/rptincome/rptincome.comp
 import { SupplierComponent } from './components/supplier/supplier.component';
 import { InventoryComponent } from './components/inventory/inventory.component';
 import { SettingComponent } from './components/setting/setting.component';
+import { FormInventoryComponent } from './components/inventory/form-inventory/form-inventory.component';
 
 export const routes: Routes = [
   {
@@ -103,6 +104,9 @@ export const routes: Routes = [
     children: [
       { path: '', redirectTo: 'list', pathMatch: 'full' },
       { path: 'list', component: InventoryComponent },
+      { path: 'create', component: FormInventoryComponent },
+      { path: 'view/:id', component: FormInventoryComponent },
+      { path: 'delete/:id', component: FormInventoryComponent },
     ],
   },
   {

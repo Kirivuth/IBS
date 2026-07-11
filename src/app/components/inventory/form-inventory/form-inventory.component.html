@@ -1,0 +1,140 @@
+<div class="content-wrapper">
+  <div class="form-action-button">
+    <div class="action-title">
+      <h1>INVENTORY</h1>
+      <span>&nbsp; >> Registeration &nbsp;</span>
+    </div>
+    <ul class="button-list">
+      <li *ngIf="isSave">
+        <i class="fa-regular fa-floppy-disk"></i>&nbsp; Save
+      </li>
+      <li *ngIf="isVerify"><i class="fa-solid fa-check"></i>&nbsp; Verify</li>
+      <li *ngIf="isHold">
+        <i class="fa-regular fa-circle-pause"></i>&nbsp; Hold
+      </li>
+      <li *ngIf="isClear"><i class="fa-solid fa-eraser"></i>&nbsp; Clear</li>
+      <li *ngIf="isModify">
+        <i class="fa-regular fa-pen-to-square"></i>&nbsp; Modify
+      </li>
+      <li *ngIf="isReject"><i class="fa-solid fa-xmark"></i>&nbsp; Reject</li>
+      <li *ngIf="isApprove">
+        <i class="fa-solid fa-check-double"></i>&nbsp; Approve
+      </li>
+      <li *ngIf="isDelete">
+        <i class="fa-regular fa-circle-play"></i>&nbsp; Process
+      </li>
+      <li *ngIf="isMore">More &nbsp; <i class="fa-solid fa-ellipsis"></i></li>
+    </ul>
+  </div>
+  <div class="tbl-data">
+    <form>
+      <div class="card">
+        <div class="card-heder">
+          <div class="card-title">
+            <i class="fa-solid fa-angle-down"></i>&nbsp; General Information
+          </div>
+          <div class="card-icon"></div>
+        </div>
+        <div class="card-content">
+          <div class="form-row">
+            <div class="form-label"><label>Mnemonic</label></div>
+            <div class="form-data">
+              <input class="form-input input-10" type="text" name="" id="" />
+              <span class="mandatory">(*)</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>First Name</label></div>
+            <div class="form-data">
+              <input class="form-input input-30" type="text" name="" id="" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Last Name</label></div>
+            <div class="form-data">
+              <input class="form-input input-30" type="text" name="" id="" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Login Name</label></div>
+            <div class="form-data">
+              <input class="form-input input-30" type="text" name="" id="" />
+              <span class="mandatory">(*)</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Date of Birth</label></div>
+            <div class="form-data">
+              <input class="form-input input-20" type="date" name="" id="" />
+              <span class="mandatory">(*)</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Start Date</label></div>
+            <div class="form-data">
+              <input class="form-input input-20" type="date" name="" id="" />
+              <span class="mandatory">(*)</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Email</label></div>
+            <div class="form-data">
+              <input class="form-input input-20" type="email" name="" id="" />
+              <span class="mandatory">(*)</span>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Department</label></div>
+            <div class="form-data">
+              <select class="form-input input-20" name="" id="">
+                <option value="Null"></option>
+                <option value="ITD">IT Development</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Gender</label></div>
+            <div class="form-data">
+              <select class="form-input input-10" name="" id="">
+                <option value="Null"></option>
+                <option value="M">Male</option>
+                <option value="F">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-label"><label>Login Name</label></div>
+            <div class="form-data">
+              <input class="form-input input-30" type="text" name="" id="" />
+              <span class="mandatory">(*)</span>
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-label"><label>Login Name</label></div>
+            <div class="form-data">
+              <textarea class="form-input input-30" name="" id=""></textarea>
+            </div>
+          </div>
+          <div class="form-row">
+            <mat-tab-group
+              mat-stretch-tabs="false"
+              mat-align-tabs="start"
+              class="sub-tab"
+            >
+              <mat-tab label="Address Detail">
+                <div class="tabContent">Content 1</div>
+              </mat-tab>
+              <mat-tab label="Role & Permission"
+                ><div class="tabContent">Content 2</div></mat-tab
+              >
+              <mat-tab label="User History"
+                ><div class="tabContent">Content 3</div></mat-tab
+              >
+            </mat-tab-group>
+          </div>
+        </div>
+      </div>
+    </form>
+  </div>
+</div>

@@ -1,6 +1,32 @@
 /* You can add global styles to this file, and also import other style files */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+html,
+body {
+  height: 100%;
+}
+body {
+  margin: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+}
 
-
+.mat-icon i{
+    font-size: 15px;
+    padding: 4px 7px;
+}
+.mat-mdc-menu-panel {
+  background-color: white !important;
+  max-height: 400px;
+  scrollbar-width: none;
+}
+.mat-mdc-menu-item {
+  min-height: 40px !important;
+}
+.mat-mdc-menu-item span {
+  font-size: 12px !important;
+  font-weight: normal;
+  padding-right: 10px !important;
+}
+.mat-mdc-menu-item:hover {
+  background-color: #f5f3f3 !important;
+  color: #18191a !important;
+}

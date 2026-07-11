@@ -1,16 +1,6 @@
-import { Component, OnInit, Input, Output, EventEmitter, ViewChild, ElementRef, Renderer2, AfterViewInit, OnDestroy } from '@angular/core';
-import { CommonModule, isPlatformBrowser } from '@angular/common';
-import { NavigationEnd, Router, RouterModule } from '@angular/router';
-import { UserComponent } from '../../user/user.component';
-import { DashboardComponent } from '../../dashboard/dashboard.component';
-import { MatIconModule } from '@angular/material/icon';
-import { MatMenuModule, MatMenuTrigger } from '@angular/material/menu'; // Import MatMenuModule
-
-interface Tab {
-  title: string;
-  path: string;
-  component: any;
-}
+import { Component, OnInit, Input, Output, EventEmitter } from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-sidebar',
@@ -20,7 +10,6 @@ interface Tab {
   standalone: true,
 })
 export class SidebarComponent implements OnInit {
-
   ngOnInit(): void {
     localStorage.removeItem('activeTabPath');
     localStorage.removeItem('tabs');
@@ -31,10 +20,6 @@ export class SidebarComponent implements OnInit {
   openMenus: { [key: string]: boolean } = {};
 
   constructor() {}
-
-  // toggleMenu(menu: string): void {
-  //  this.openMenus[menu] = !this.openMenus[menu];
-  // }
 
   addTab(menuItem: any) {
     this.menuItemClick.emit(menuItem);

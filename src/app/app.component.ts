@@ -1,5 +1,10 @@
 import { Component, OnDestroy, OnInit, ViewChild } from '@angular/core';
-import { ActivatedRoute, Router, NavigationEnd } from '@angular/router'; // Added NavigationEnd
+import {
+  ActivatedRoute,
+  Router,
+  NavigationEnd,
+  RouterOutlet,
+} from '@angular/router'; // Added NavigationEnd
 import { CommonModule } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { TabService } from './services/tab/tab.service';
@@ -47,7 +52,6 @@ export class AppComponent implements OnInit, OnDestroy {
 
   constructor(
     private _router: Router,
-    private _route: ActivatedRoute,
     private _tabService: TabService,
     private _menuService: MenuService
   ) {}
@@ -65,10 +69,10 @@ export class AppComponent implements OnInit, OnDestroy {
     // You can keep this subscription if you need to react to router events here
     // but it's not strictly necessary for the tab/menu sync with the new approach.
     this.routerSubscription = this._router.events.subscribe((event) => {
-        // Example: If you need to update `isLogin` based on route changes (e.g., to login page)
-        if (event instanceof NavigationEnd) {
-            // Check if current route is login route, etc.
-        }
+      // Example: If you need to update `isLogin` based on route changes (e.g., to login page)
+      if (event instanceof NavigationEnd) {
+        // Check if current route is login route, etc.
+      }
     });
   }
 
@@ -86,9 +90,9 @@ export class AppComponent implements OnInit, OnDestroy {
     // Optionally, if login state changes, you might want to re-evaluate tabs.
     // For example, if logging out should clear all tabs.
     if (!isSignedIn) {
-        this._tabService.setTabs([]); // Clear all tabs on logout
-        this._tabService.setActiveTab(null);
-        this._router.navigate(['/']); // Go to login/home
+      this._tabService.setTabs([]); // Clear all tabs on logout
+      this._tabService.setActiveTab(null);
+      this._router.navigate(['/']); // Go to login/home
     }
   }
 
@@ -97,6 +101,7 @@ export class AppComponent implements OnInit, OnDestroy {
     let tabLabel = menuItem.label;
     let contentComponent: any;
     let route = menuItem.route;
+    let icon = menuItem.icon;
 
     // Ensure contentComponent is correctly assigned based on menuItem.id
     switch (menuItem.id) {
@@ -143,7 +148,9 @@ export class AppComponent implements OnInit, OnDestroy {
         contentComponent = SettingComponent;
         break;
       default:
-        console.warn(`No content component defined for menu item ID: ${menuItem.id}`);
+        console.warn(
+          `No content component defined for menu item ID: ${menuItem.id}`
+        );
         return; // Exit if no component is mapped
     }
 
@@ -153,6 +160,7 @@ export class AppComponent implements OnInit, OnDestroy {
         label: tabLabel,
         contentComponent: contentComponent, // Pass the actual component reference
         route: route,
+        icon: icon,
       },
       false // isFirst should likely be false here, as it's typically user-driven addition
     );

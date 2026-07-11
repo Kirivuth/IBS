@@ -1,0 +1,121 @@
+/* Form action button */
+.form-action-button {
+  padding: 8px 14px 0px 14px;
+  display: flex;
+  justify-content: space-between;
+  flex: 1;
+  user-select: none;
+}
+.form-action-button .action-title {
+  display: flex;
+  color: #2f62af;
+}
+.form-action-button .action-title span {
+  padding: 8px 0px;
+  font-size: 13px;
+}
+.form-action-button .action-title h1 {
+  padding: 6px 0px;
+  margin: 0px;
+  font-weight: 500;
+  font-size: 16px;
+  /* color: #2c3361; */
+}
+.form-action-button .button-list li:first-child {
+  margin-left: 2px;
+}
+.form-action-button .button-list {
+  padding: 2px 2px 2px 0px;
+  margin: 0;
+  list-style-type: none;
+  display: flex;
+  background-color: #ebf3ff;
+  border: 1px solid #c3d8f8;
+  border-radius: 40px;
+}
+.form-action-button .button-list li {
+  border: 1px solid transparent;
+  display: flex;
+  padding: 6px 10px 6px 8px;
+  cursor: pointer;
+  /* background-color: #096bc7;
+  color: #FFF; */
+  color: #2c3361;
+  font-size: 12px;
+  border-radius: 20px;
+  margin-left: 10px;
+  transition: 0.5s;
+}
+.form-action-button .button-list li:hover {
+  background-color: #ffffff;
+  color: #2c3361;
+  border: 1px solid #c3d8f8;
+  /* background-color: #055879; 
+  color: #2aeeb3;*/
+}
+.form-action-button .button-list i {
+  margin-top: 1px;
+}
+.tbl-data {
+  margin: 10px 14px 10px 14px;
+}
+.tbl-data table {
+  width: 100%;
+  border-spacing: 0;
+  border-collapse: collapse;
+}
+.tbl-data tr {
+  cursor: pointer;
+  transition: 0.5s;
+}
+.tbl-data tr:hover {
+  background-color: #f4f5f7;
+}
+.tbl-data tr:hover .rowheader {
+  color: rgb(0, 0, 0);
+}
+.tbl-data th {
+  background-color: #e7e9ee;
+  border: 1px solid #c9cbcf;
+  color: #2c3361;
+  /* background-color: #ebf3ff;
+  color: #2c3361;
+  border: 1px solid #d1dbeb; */
+  user-select: none;
+  font-weight: 450;
+  font-size: 12px;
+  padding: 4px;
+}
+.tbl-data td {
+  border: 1px solid #d5d7db;
+  font-size: 12px;
+  padding: 4px 6px;
+  color: #333333;
+}
+.tbl-data table .rowheader {
+  width: 20px;
+  text-align: center;
+  /* background-color: #e7e9ee; */
+  color: #ddddddee;
+}
+.tbl-data table .recid {
+  width: 40px;
+  text-align: center;
+}
+/* Pagination */
+.mat-mdc-paginator {
+  background-color: #ffff !important;
+}
+
+.selected-row {
+  background-color: #f4f5f7 !important;
+}
+.selected-row > td:first-child {
+  color: black !important;
+}
+
+.button-list li.disabled {
+  opacity: 0.5; /* Visually indicate it's disabled */
+  pointer-events: none; /* Prevent clicks */
+  cursor: not-allowed; /* Indicate it's not clickable */
+}

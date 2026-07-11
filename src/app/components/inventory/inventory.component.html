@@ -1,1 +1,58 @@
-<div class="content-wrapper"><p>inventory works!</p></div>
+<div class="content-wrapper">
+  <div class="form-action-button">
+    <div class="action-title">
+      <h1>INVENTORY</h1>
+      <span>&nbsp; >> Listing &nbsp;</span>
+    </div>
+    <ul class="button-list">
+      <li (click)="openCreateNewUserTab()">
+        <i class="fa-solid fa-add"></i>&nbsp; Create
+      </li>
+      <li
+        (click)="openViewUserTab()"
+        [class.disabled]="selectedItemId === null"
+      >
+        <i class="fa-solid fa-eye"></i>&nbsp; View
+      </li>
+      <li
+        (click)="openDeleteUserTab()"
+        [class.disabled]="selectedItemId === null"
+      >
+        <i class="fa-regular fa-trash-can"></i>&nbsp; Delete
+      </li>
+    </ul>
+  </div>
+  <div class="tbl-data">
+    <table>
+      <tr>
+        <th class="rowheader"></th>
+        <th class="recid">No</th>
+        <th>Product Description</th>
+        <th>Product Code</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Quantity</th>
+      </tr>
+      <tr
+        *ngFor="let item of items"
+        (click)="selectRow(item)"
+        [class.selected-row]="isRowSelected(item)"
+      >
+        <td class="rowheader"><i class="fa-solid fa-play"></i></td>
+        <td class="recid">{{ item.id }}</td>
+        <td>{{ item.name }}</td>
+        <td>{{ item.code }}</td>
+        <td>{{ item.category }}</td>
+        <td>{{ item.price }}</td>
+        <td>{{ item.quantity }}</td>
+      </tr>
+    </table>
+    <mat-paginator
+      [length]="100"
+      [pageSize]="10"
+      [pageSizeOptions]="[5, 10, 25, 100]"
+      aria-label="Select page"
+    >
+    </mat-paginator>
+  </div>
+</div>
