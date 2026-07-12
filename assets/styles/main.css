@@ -1,0 +1,244 @@
+/* Main layout wrapper */
+.layout {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+/* Header */
+.header {
+  display: flex;
+  height: 50px;
+  background-color: #ebf3ff;
+  color: white;
+  margin: 0;
+  padding: 0;
+  user-select: none;
+}
+
+.header-left {
+  width: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #2c3361;
+}
+
+.logo {
+  height: 25px;
+}
+
+.header-right {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-left: 2px;
+  padding-right: 12px;
+  /* background-color: #ecefff; */
+  box-shadow: 1px 0 1px #00000080;
+  z-index: 1;
+}
+.mat-menu-item-test {
+  background-color: transparent !important;
+  outline: none;
+  border: none;
+  cursor: pointer;
+}
+.mat-menu-item-test .mat-icon {
+  color: #2c3361;
+}
+.header-right-right {
+  display: flex;
+  align-items: center;
+}
+.header-right-right button {
+  background: none;
+  border: none;
+  margin-left: 15px;
+  color: #2c3361;
+}
+.header-right-right button:hover {
+  background-color: #dae0e6;
+}
+.header-right-right button:focus {
+  outline: none;
+}
+.profile-info {
+  display: flex;
+  align-items: center;
+  margin-left: 10px;
+  cursor: pointer;
+  padding: 8px 10px;
+  border-radius: 5px;
+  margin-top: -2px;
+  /* background-color: #dae0e6; */
+}
+.profile-info:hover {
+  background-color: #dae0e6 !important;
+}
+.profile-image {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  overflow: hidden;
+  margin-right: 8px;
+}
+
+.profile-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.profile-name {
+  font-size: 14px;
+  color: #2c3361;
+}
+
+/* Main section below header */
+.main-section {
+  display: flex;
+  flex: 1;
+  overflow: hidden;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 280px;
+  background-color: #2c3361;
+  box-shadow: 2px 0 5px #00000080;
+  z-index: inherit;
+  padding: 0;
+  margin: 0;
+  height: calc(100vh - 50px);
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  padding-top: 10px;
+  user-select: none;
+}
+.sidebar ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.sidebar a {
+  display: flex;
+  align-items: center;
+  padding: 12px 8px;
+  text-decoration: none;
+  color: #eef3fa;
+  cursor: pointer;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+.sidebar a i {
+  width: 45px; /* Set fixed width to align all icons */
+  text-align: center; /* Center icon inside the fixed width */
+  font-size: 14px; /* Uniform icon size */
+  line-height: 1; /* Tighter vertical alignment */
+  display: inline-block; /* Prevent extra spacing */
+}
+.submenu > a {
+  cursor: pointer;
+  justify-content: space-between;
+}
+.sub-menu {
+  display: none;
+  list-style: none;
+  /* border-left: 2px solid #1abc9c; */
+  border-left: 2px solid #448aff;
+}
+.sub-menu a {
+  padding-left: 25px;
+  font-family: "Roboto", "Arial", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+}
+
+/* When the parent 'submenu' has the 'open' class */
+.submenu.open .sub-menu {
+  max-height: 500px; /* Adjust this value as needed. Make sure it's larger than the actual max height of your submenu content. */
+  transition: max-height 0.4s ease-in; /* Use a slightly different easing for opening */
+}
+
+/* Rotate the arrow icon when the submenu is open */
+.submenu.open > a .fa-angle-down {
+  transform: rotate(180deg);
+}
+
+.sidebar .submenu > a {
+  display: flex; /* Ensure it's a flex container */
+  align-items: center; /* Vertically align items */
+  justify-content: space-between; /* Push main content to the left and icon to the right */
+  cursor: pointer;
+}
+.sidebar .submenu > a i:last-child {
+  margin-left: auto; /* Push the last icon to the right */
+}
+.sidebar a i:first-child {
+  width: 45px;
+  text-align: center;
+  font-size: 12px;
+  margin-right: 0px;
+  line-height: 1;
+  display: inline-block;
+}
+.submenu.open .sub-menu {
+  display: block;
+}
+.sidebar a:hover {
+  /* background-color: #1abc9c; */
+  /* background-color: rgba(39, 39, 85, 0.9); */
+  background-color: #448aff;
+  color: white;
+}
+.sub-menu a:hover {
+  /* background-color: rgba(39, 39, 85, 0.9); */
+  background-color: #448aff;
+  color: white;
+}
+.active-link:hover {
+  /* background-color: rgba(39, 39, 85, 0.9); */
+  background-color: #448aff;
+  color: white !important;
+}
+/* Content area */
+.content {
+  flex: 1;
+  background-color: #ebf3ff;
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  height: 100vh;
+}
+/* Footer */
+.footer {
+  background-color: #cfcfcf;
+  color: black;
+  text-align: center;
+  margin-top: auto;
+  padding: 4px;
+  font-size: 14px;
+}
+.active-link {
+  /* background-color: rgba(39, 39, 85, 0.9); */
+  background-color: #448aff;
+  /* font-weight: bold; */
+  border-left: 0px solid rgba(39, 39, 85, 0.9);
+  color: white !important;
+}
+
+/* Tab content */
+.content-wrapper {
+  margin: 10px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  border: 1px solid #cfd9e5;
+  padding: 10px;
+  height: 86vh;
+}
